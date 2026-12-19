@@ -1,0 +1,41 @@
+'use strict'
+const paths={
+ scan:'M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3M3 12h18M8 8h8m-8 8h6',
+ hourglass:'M5 3h14M5 21h14M7 3v3q0 3 5 6-5 3-5 6v3M17 3v3q0 3-5 6 5 3 5 6v3M10 7h4',
+ island:'M7 7h10a5 5 0 0 1 0 10H7A5 5 0 0 1 7 7Zm0 5h.1M15 12h2',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+ bot:'M12 2v4M5 6h14q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V8q0-2 2-2Zm4 5v2m6-2v2M1 11v4m22-4v4M9 17h6',
+ pin:'m8 3 8 0-1 7 4 4v1H5v-1l4-4-1-7M12 15v7M7 3h10',
+ unpin:'M3 3l18 18M12 3h5m-1 0-1 7 4 4M9 10l-4 4v1h10m-3 0v7',
+ sliders:'M3 5h8m4 0h6M3 12h3m4 0h11M3 19h10m4 0h4M15 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM10 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm7 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+ fold:'M2 12h20M12 2v7m-3-3 3 3 3-3m-3 16v-7m-3 3 3-3 3 3',
+ unfold:'M2 12h20M12 9V2m-3 3 3-3 3 3m-3 12v7m-3-3 3 3 3-3',
+ arrow:'M5 19 19 5M7 5h12v12',
+ plane:'M3 10 21 3l-7 18-3-8zM11 13 21 3',
+ pulse:'M2 12h4l3-9 4.5 18 3-13 2 4H22',
+ sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z',
+ cal:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Zm2-3v6m10-6v6M3 10h18M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.5h.1m3.9 0h.1',
+ list:'m3 6 2 2 3-4m-5 9 2 2 3-4m-5 9 2 2 3-4M12 6h9m-9 7h9m-9 7h9',
+ chart:'M4 3v16q0 2 2 2h15M9 15V9m5 6V4m5 11v-4',
+ focus:'M10 2h4m-2 0v3m6 2 2-2M12 9v4l3 1m5.5-.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0Z',
+ settings:'M9.6 3 10 2h4l.7 2.6 2.1 1.2 2.6-.6 2 3.6-1.9 2V13l1.9 2-2 3.6-2.6-.6-2.1 1.2L14 22h-4l-.7-2.8L7.2 18l-2.6.6-2-3.6 1.9-2v-2.2l-1.9-2 2-3.6 2.6.6 2.1-1.2L9.6 3ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z',
+ search:'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5',
+ plus:'M12 4v16M4 12h16',x:'m6 6 12 12M6 18 18 6',check:'m4 12 5 5L20 6',
+ left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',back:'M20 6v8H4m6-6-6 6 6 6',down:'m6 9 6 6 6-6',
+ star:'m12 2.5 3 6.2 6.9 1-5 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-5-4.8 6.9-1Z',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-9-5v5l3 2',
+ bell:'M18 9a6 6 0 1 0-12 0v3l-2 5h16l-2-5zM10 20q2 2 4 0',
+ repeat:'M4 10V8a2 2 0 0 1 2-2h14l-4-4m4 4-4 4m4 4v2a2 2 0 0 1-2 2H4l4 4m-4-4 4-4',
+ wave:'M2 7q2.5 2 5 0t5 0 5 0 5 0M2 12q2.5 2 5 0t5 0 5 0 5 0M2 17q2.5 2 5 0t5 0 5 0 5 0',
+ audio:'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',edit:'m4 15 12-12 5 5-12 12-6 1zM14 5l5 5',
+ send:'M4 12h15M13 5l7 7-7 7',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7',
+ note:'M4 3h16v14l-4 4H4zM8 8h8m-8 4h6m1 9v-5h5',
+ inbox:'M3 13l4-9h10l4 9v7H3zM3 13h5l2 3h4l2-3h5',
+ spark:'M10 4c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8Zm9-2v5m-2.5-2.5h5M19 17v5m-2.5-2.5h5',
+ pause:'M8 5v14m8-14v14',play:'m7 4 13 8-13 8z',undo:'M4 5v6h6M4 11q4-6 10-4a7 7 0 0 1 4 12',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
+}
+function icon(name,size=18,fill='none') {
+ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`
+}
+

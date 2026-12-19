@@ -1,0 +1,95 @@
+/* Calendar and countdown views */
+.subtabs{display:inline-flex;padding:3px;gap:2px;justify-self:start;align-items:center;border-radius:20px;background:#0f1a352e;box-shadow:inset 0 1px 2px #0002,0 0 0 .7px var(--line)}
+.subtabs button{font-size:12.5px;color:var(--muted);border-radius:20px;padding:5px 15px;font-weight:550}
+.chosen,.subtabs .chosen{color:white;background:linear-gradient(140deg,#cbecff47,#a7c1ff27);box-shadow:var(--shine)}
+.weekPicker .heading{margin:0 2px 6px;gap:5px}
+.dateRail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dateDot{flex-direction:column;border-radius:16px;padding:6px 0;gap:2px}
+.dateDot span,.dayLine .heading span,.countTitle small,.countHero .heading span{font-size:12px;color:var(--muted)}
+.dateDot b{font-size:16px;line-height:1.25}
+.dateDot i{height:5px;display:flex;gap:2px}
+.dateDot .dot{width:4px;height:4px}
+.dayLine{position:relative;margin-left:5px;padding:3px 0 14px 20px}
+.dayLine:last-child{padding-bottom:3px}
+.dayLine:not(:last-child):before{content:"";position:absolute;top:18px;bottom:-17px;left:0;width:1px;background:linear-gradient(#9dcfff7d,#ccbfff50)}
+.dayLine:after{content:"";width:7px;height:7px;background:#b4c7e2;position:absolute;top:14px;left:-3px;border-radius:50%;box-shadow:0 0 0 3px #bedfff18}
+.dayLine.current:after{background:var(--cyan);box-shadow:0 0 0 4px #7fe3ff26,0 0 12px #69eaff8c}
+.dayLine.current h3{color:var(--cyan)}
+.dayLine small,.moreCounts small{font-weight:400;color:var(--muted)}
+.dayLine .task{padding:8px 0}
+.dayLine:has(.task) .heading{border-bottom:1px solid var(--line);padding-bottom:3px}
+.dayLine .tasktext{overflow-wrap:anywhere}
+.countHero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 58% 110% at 98% 90%,#78e8ff35,transparent 91%),radial-gradient(ellipse 80% 100% at 8% 5%,#ad99fb56,transparent),var(--glass);padding:13px 18px}
+.countHero:before,.countHero:after{content:"";position:absolute;pointer-events:none;z-index:-1;width:238px;height:238px;border-radius:50%;border:1px solid #d8faff30;right:-116px;bottom:-116px;box-shadow:inset 5px 8px 30px #b7e9ff12,0 0 35px #92f3ff11}
+.countHero:after{right:-143px;bottom:-143px;border-color:#c1f4ff47}
+.countHero .heading h3{color:#e7e5ff;font-size:13px}
+.countTitle{flex:1;display:flex;text-align:left;justify-content:space-between;gap:6px;padding:4px 0}
+.countTitle span{min-width:0;flex:1}
+.countTitle strong,.countTitle small{display:block;overflow-wrap:anywhere}
+.countTitle strong{font-size:14px}
+.countTitle small{margin-top:3px;font-size:11.5px}
+.countHero .countTitle{display:block;width:100%;margin:5px 0}
+.countHero strong{font-size:18px}
+.countHero small{font-size:12.5px;color:#e9edffcd}
+.timeLeft,#islandTime{font-variant-numeric:tabular-nums;font-weight:600;color:var(--cyan);white-space:nowrap}
+.countHero .timeLeft{display:block;font-size:clamp(26px,7.3vw,38px);letter-spacing:-.6px;margin:6px 0 0;color:white;text-shadow:0 2px 16px #97faff36}
+.countRow{display:flex;align-items:center;gap:8px;padding:8px 0}
+.countRow+.countRow{border-top:1px solid var(--line)}
+.moreCounts .timeLeft{font-size:13px}
+.moreCounts h3{margin:3px 0}
+.countRow:last-child{padding-bottom:0}
+
+/* Keep all tint inside the native rounded clip, including mid-transition. */
+body.fold{padding:0;--frame-radius:min(28px,50vh)}
+body.fold:before{background:radial-gradient(ellipse 130px 110px at 3% 6%,#676be947,transparent),linear-gradient(150deg,#17233ce6,#070d1df2)}
+.fold nav,.fold #scroll,.fold footer,.fold #resize,.fold #head,.fold #toast,.fold #status{display:none}
+#compact{height:100%;width:100%;overflow:hidden}
+.islandBar{display:flex;align-items:center;gap:9px;height:56px;padding:0 12px 0 16px}
+#islandGrip,.readWait .orb{width:26px;height:26px;flex:none;box-shadow:0 0 15px #8bceff53,inset 0 1px 2px #fff}
+#islandGrip{cursor:move}
+.islandLabel,.peekItem{flex:1;justify-content:space-between;gap:9px;white-space:nowrap;min-width:0}
+.islandLabel{font-size:13.5px;height:38px;padding:0 4px;font-weight:600}
+.islandLabel span,.peekItem span{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.islandLabel b{font-size:12px}
+.peekBody{display:none;padding:3px 15px 13px}
+.peek .peekBody{display:block;animation:reveal .22s ease-out}
+.peekBody>div:first-child{height:92px;border-top:1px solid var(--line);padding-top:4px}
+.peekBody p{text-align:center;line-height:62px}
+.peekBody .heading{padding:0 3px}
+.peekItem{width:100%;padding:10px 5px;font-size:13px}
+.peekItem small{font-size:11px;color:var(--cyan)}
+@keyframes reveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* Screenshot import */
+#dropZone{position:fixed;inset:0;z-index:50;display:grid;place-content:center;text-align:center;pointer-events:none;color:white;background:#172644ef;border:2px dashed var(--cyan);border-radius:inherit;font-weight:600}
+#dropZone small{color:var(--cyan);font-weight:400}
+.readWait{display:flex;gap:12px;align-items:center;font-size:13px;margin:24px 0}
+dialog.ocr{overflow:hidden;max-height:92vh}
+dialog.ocr[open]{display:flex;flex-direction:column}
+.ocr>.heading,.ocr .actions,.ocr details{flex:none}
+.ocr>p{margin-top:0}
+#scanItems{min-height:0;overflow:auto;margin:0 -7px 6px;padding:1px 7px}
+.scanCard{display:grid;gap:6px;padding:10px 11px;border-radius:17px;box-shadow:var(--shine);background:#cce4ff10;margin:1px 0 10px}
+.scanCard label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.scanCard label span{margin-left:auto}
+.scanCard .pair{display:grid;grid-template-columns:1.2fr 1fr;gap:6px}
+.scanCard input,.scanCard textarea{padding:6px 8px}
+.scanCard input[type=checkbox]{margin:0;padding:0}
+.scanCard textarea{line-height:1.4}
+.ocr details textarea{height:min(19vh,100px)}
+.ocr details summary{font-size:12px}
+.ocr .actions{margin-top:9px}
+.ocr .primary:disabled{cursor:default}
+@media(max-width:430px){
+ nav button{font-size:12px;gap:3px}
+ nav svg{width:14px}
+ #agentHead{gap:4px;padding:0}
+ #agentHead h2{font-size:13px;gap:4px}
+ #agentHead .link{font-size:12px;padding:2px}
+ #agentHead .badge{font-size:10.5px;padding:2px 5px}
+ .dateRail{gap:2px}
+ .subtabs button{padding:5px 12px}
+ .dayLine{padding-left:14px}
+ .countRow{gap:6px}
+ .moreCounts .timeLeft{font-size:12px}
+}

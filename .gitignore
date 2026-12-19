@@ -1,0 +1,26 @@
+build/
+dist/
+*.user
+*.pdb
+
+# Local agent rules, work notes and generated packages
+/AGENTS.md
+/进度记录.md
+/.codex/
+/.agents/
+*.zip
+*.log
+
+# Local settings, exports and browser profiles
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+tasks.json
+tasks.json.bak
+window.json
+before-import-*.json
+AI 日程看板备份-*.json
+backup/
+WebView/

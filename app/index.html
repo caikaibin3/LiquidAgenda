@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI 日程看板</title>
+<link href="style.css" rel="stylesheet">
+<link href="panels.css" rel="stylesheet">
+<script src="core.js" defer></script>
+<script src="agenda.js" defer></script>
+<script src="art.js" defer></script>
+<script src="planner.js" defer></script>
+<script src="panels.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header id="head">
+  <div class="brand" id="drag"><svg width="13" height="20" viewBox="0 0 13 20" fill="currentColor"><circle cx="3" cy="4" r="1.3"/><circle cx="10" cy="4" r="1.3"/><circle cx="3" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="3" cy="16" r="1.3"/><circle cx="10" cy="16" r="1.3"/></svg><div class="logo"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h4l3-9 4.5 18 3-13 2 4H22"/></svg></div><b>AI 日程看板</b></div>
+  <div id="tools"></div>
+</header>
+<div id="compact" hidden></div>
+<input type="file" id="scanPicker" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+<div id="dropZone" hidden>松开识别截图<small>本机处理 · 确认后导入</small></div>
+<nav id="nav"></nav>
+<main id="scroll">
+  <section id="find" class="panel" hidden></section>
+  <section id="summary"></section>
+  <section id="alerts" hidden></section>
+  <section id="compose" class="panel">
+    <div id="agentHead" class="heading"></div>
+    <div id="chat"></div>
+    <div id="follow" hidden></div>
+    <div id="hint" hidden></div>
+    <form id="quick">
+      <input id="entry" autocomplete="off" maxlength="1000" aria-label="交代事项或查询安排" placeholder="明天下午三点开会，提前十分钟提醒我">
+      <button id="pick" type="button" data-action="pick" title="指定日期"></button>
+      <button class="primary" id="send" type="submit" title="发送  Enter"></button>
+    </form>
+  </section>
+  <section id="content"></section>
+</main>
+<footer id="foot"></footer>
+<div id="status" hidden role="alert"></div>
+<div id="toast" hidden role="status"></div>
+<div id="resize"></div>
+<dialog id="dialog"></dialog>
+<noscript>请启用 JavaScript。</noscript>
+</body></html>

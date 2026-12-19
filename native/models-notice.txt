@@ -1,0 +1,8 @@
+PP-OCRv4 Chinese detection and recognition models, provided by PaddleOCR
+https://github.com/PaddlePaddle/PaddleOCR
+ONNX conversion and distribution by RapidOCR
+https://github.com/RapidAI/RapidOCR
+Source package rapidocr-onnxruntime 1.4.4 (PyPI), Apache License 2.0.
+The two model files are copied without content changes, renamed det.onnx
+and rec.onnx. The local application supplies its own inference code.
+See Apache-2.0.txt for license terms.
